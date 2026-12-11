@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boton 1 | Proyecto PySpark</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <main class="contenedor">
+
+        <header class="encabezado">
+            <a href="/" class="regresar">←</a>
+        </header>
+
+        <section class="contenido boton1-contenido">
+
+            <div class="titulo">
+                <h1>Boton 1</h1>
+                <p>Un botón que permita descargar los primeros “n” libros de tipo “txt” de la lista de los más
+descargados del proyecto Gutenberg </p>
+            </div>
+
+            <form action="/descargar" method="POST">
+
+                <div class="lista-libros">
+
+
+                    {% for libro in libros %}
+                    <label class="libro-item">
+                        <input type="checkbox" name="libros" value="{{ libro.url }}">
+                        <span>{{ libro.titulo }}</span>
+                    </label>
+                    {% else %}
+                    <p class="sin-libros">No hay libros disponibles.</p>
+                    {% endfor %}
+
+                </div>
+
+                <button type="submit" class="boton-descargar">
+                    Descargar
+                </button>
+
+            </form>
+
+        </section>
+
+
+
+    </main>
+
+</body>
+</html>

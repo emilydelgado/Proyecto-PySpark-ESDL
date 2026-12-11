@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botón 3 | Proyecto PySpark</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <header class="encabezado">
+            <a href="/" class="regresar">←</a>
+        </header>
+
+        <section class="contenido">
+
+            <div class="titulo">
+                <h1>Boton 3</h1>
+                <p>
+                    Un botón que describa un libro mediante sus palabras más representativas.
+                </p>
+            </div>
+
+            {% if libros %}
+
+            <form action="/obtener_palabras" method="POST" class="formulario-palabras">
+
+                <div class="campo-palabras">
+                    
+
+                    <select name="libro" id="libro" required>
+                        <option value="">Selecciona un libro</option>
+
+                        {% for libro in libros %}
+                        <option value="{{ libro.id }}"
+                            {% if libro_seleccionado == libro.id %}selected{% endif %}>
+                            {{ libro.titulo }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="campo-palabras">
+                    <label for="cantidad">cantidad de palabras</label>
+
+                    <input
+                        type="number"
+                        name="cantidad"
+                        id="cantidad"
+                        min="1"
+                        step="1"
+                        value="{{ cantidad if cantidad else 10 }}"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="boton-obtener">
+                    Obtener palabras
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <p class="mensaje-boton3">
+                No hay libros descargados, ir a boton 1
+            </p>
+
+            {% endif %}
+
+            {% if mensaje %}
+            <p class="mensaje-boton3">{{ mensaje }}</p>
+            {% endif %}
+
+            {% if palabras %}
+            <div class="resultados-palabras">
+
+                <h2>Palabras representativas</h2>
+
+                <p>palabras con mayor peso</p>
+
+                <ol class="lista-palabras">
+                    {% for palabra, peso in palabras %}
+                    <li class="palabra-item">
+                        <strong>{{ palabra }}</strong>
+                        <span class="peso-palabra">
+                            Peso: {{ peso }}
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ol>
+
+            </div>
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>

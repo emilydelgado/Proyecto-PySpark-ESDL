@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boton 2 | Proyecto PySpark</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <main class="contenedor">
+        <header class="encabezado">
+            <a href="/" class="regresar">←</a>
+        </header>
+
+        <section class="contenido boton2-contenido">
+            <div class="titulo">
+                <h1>Boton 2</h1>
+                <p>Calcula los vectores de peso TF-IDF y la matriz de similitudes entre los libros descargados.</p>
+            </div>
+
+            <form action="/procesar" method="POST">
+                <button type="submit" class="boton-descargar">Ejecutar</button>
+            </form>
+
+            {% if mensaje %}
+                <p class="mensaje">{{ mensaje }}</p>
+            {% endif %}
+
+            {% if tabla_pesos %}
+                <div class="resultados-boton2">
+                    <h2>Vectores de peso TF-IDF</h2>
+                    {{ tabla_pesos | safe }}
+
+                    <h2>Matriz de similitudes</h2>
+                    {{ tabla_similitudes | safe }}
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

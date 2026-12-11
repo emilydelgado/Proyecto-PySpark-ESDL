@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botón 4 | Proyecto PySpark</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <header class="encabezado">
+            <a href="/" class="regresar">←</a>
+        </header>
+
+        <section class="contenido">
+
+            <div class="titulo">
+                <h1>Boton 4</h1>
+                <p>
+                    Un botón que recomiende “n” libros cuando el usuario indique gusto por uno en particular.
+                </p>
+            </div>
+
+            {% if libros %}
+
+            <form action="/recomendar" method="POST" class="formulario-recomendaciones">
+
+                <div class="campo-recomendaciones">
+
+                    <select name="libro" id="libro" required>
+                        <option value="">Selecciona un libro</option>
+
+                        {% for libro in libros %}
+                        <option value="{{ libro.id }}"
+                            {% if libro_seleccionado == libro.id %}selected{% endif %}>
+                            {{ libro.titulo }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="campo-recomendaciones">
+                    <label for="cantidad">Cantidad de libros que desea</label>
+
+                    <input
+                        type="number"
+                        name="cantidad"
+                        id="cantidad"
+                        min="1"
+                        step="1"
+                        value="{{ cantidad if cantidad else 3 }}"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="boton-recomendar">
+                    Recomendar libros
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <p class="mensaje-boton4">
+                No hay libros descargados. Primero utiliza el botón 1 para descargar libros.
+            </p>
+
+            {% endif %}
+
+            {% if mensaje %}
+            <p class="mensaje-boton4">{{ mensaje }}</p>
+            {% endif %}
+
+            {% if recomendaciones %}
+            <div class="resultados-recomendaciones">
+
+                <h2>Libros recomendados</h2>
+
+
+                <ol class="lista-recomendaciones">
+                    {% for id_libro, similitud in recomendaciones %}
+                    <li class="recomendacion-item">
+                        <strong>{{ titulos.get(id_libro, id_libro) }}</strong>
+
+                        <span class="similitud-libro">
+                            Similitud: {{ "%.4f"|format(similitud) }}
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ol>
+
+            </div>
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,501 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #E9E7E7;
+    font-family: Georgia, serif;
+    color: #34343A;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1100px;
+    min-height: 650px;
+    background-color: #F7F5F4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 35px;
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.contenido {
+    text-align: center;
+    padding: 70px 0;
+}
+
+.titulo .subtitulo {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.titulo h1 {
+    font-size: 48px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.titulo p:last-child {
+    font-size: 13px;
+    color: #777277;
+    
+
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 45px;
+    margin-top: 65px;
+}
+
+.botones a {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #171719;
+    color: #F7F5F4;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.botones a:hover {
+    background-color: #B58D91;
+    transform: translateY(-4px);
+}
+
+.pie {
+    background-color: #B58D91;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-family: inherit;
+    font-size: 8px;
+    color: #000000;
+}
+
+@media (max-width: 600px) {
+    .contenedor {
+        padding: 20px;
+    }
+
+    .encabezado, .pie {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .titulo h1 {
+        font-size: 34px;
+    }
+
+    .botones {
+        gap: 18px;
+    }
+}
+
+.regresar {
+    color: #34343A;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.regresar:hover {
+    color: #B58D91;
+}
+
+
+/* Pagina del boton 1 */
+
+.encabezado {
+    align-items: center;
+}
+
+.regresar {
+    color: #34343A;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+}
+
+.regresar:hover {
+    color: #B58D91;
+}
+
+.boton1-contenido {
+    padding: 35px 0;
+}
+
+.boton1-contenido .titulo h1 {
+    font-size: 45px;
+}
+
+.lista-libros {
+    width: 80%;
+    max-width: 650px;
+    max-height: 300px;
+    overflow-y: auto;
+    margin: 40px auto 25px;
+    padding: 25px 30px;
+    background-color: #E9E7E7;
+    text-align: left;
+}
+
+.lista-libros h3 {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: normal;
+    margin-bottom: 20px;
+    color: #34343A;
+}
+
+.libro-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 5px;
+    border-bottom: 1px solid #D0CDCD;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #34343A;
+    cursor: pointer;
+}
+
+.libro-item input {
+    accent-color: #B58D91;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.sin-libros {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #777277;
+}
+
+.boton-descargar {
+    background-color: #34343A;
+    color: #F7F5F4;
+    border: none;
+    padding: 13px 40px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 50px;
+
+}
+
+.boton-descargar:hover {
+    background-color: #B58D91;
+}
+
+@media (max-width: 600px) {
+    .lista-libros {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .boton1-contenido .titulo h1 {
+        font-size: 35px;
+    }
+
+    .libro-item {
+        font-size: 12px;
+    }
+}
+
+
+
+.boton2-contenido {
+    text-align: center;
+}
+
+.resultados-boton2 {
+    width: 90%;
+    max-width: 1000px;
+    margin: 35px auto;
+    text-align: center;
+    overflow-x: auto;
+}
+
+.resultados-boton2 h2 {
+    margin: 30px 0 15px;
+}
+
+.tabla-resultados {
+    margin: 15px auto 35px;
+    border-collapse: collapse;
+    font-size: 12px;
+    color: #34343A;
+}
+
+.tabla-resultados th,
+.tabla-resultados td {
+    border: 1px solid #34343A;
+    padding: 8px 12px;
+    text-align: center;
+}
+
+
+/* Pagina del boton 3 */
+
+.formulario-palabras {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 80%;
+    max-width: 650px;
+    margin: 35px auto;
+}
+
+.campo-palabras {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.campo-palabras label {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: #34343A;
+}
+
+.campo-palabras select,
+.campo-palabras input {
+    padding: 12px;
+    border: 1px solid #D0CDCD;
+    background-color: #E9E7E7;
+    color: #34343A;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    width: 100%;
+}
+
+.boton-obtener {
+    background-color: #34343A;
+    color: #F7F5F4;
+    border: none;
+    padding: 13px 40px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 50px;
+}
+
+.boton-obtener:hover {
+    background-color: #B58D91;
+}
+
+.mensaje-boton3 {
+    margin: 20px auto;
+    padding: 15px;
+    max-width: 650px;
+    background-color: #E9E7E7;
+    color: #777277;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.resultados-palabras {
+    width: 80%;
+    max-width: 650px;
+    margin: 40px auto;
+    text-align: left;
+}
+
+.resultados-palabras h2 {
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.resultados-palabras p {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #777277;
+    margin-bottom: 20px;
+}
+
+.lista-palabras {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.palabra-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 18px;
+    background-color: #E9E7E7;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #34343A;
+}
+
+.peso-palabra {
+    font-size: 12px;
+    color: #777277;
+}
+
+@media (max-width: 600px) {
+    .formulario-palabras,
+    .resultados-palabras {
+        width: 100%;
+    }
+
+    .palabra-item {
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+}
+
+/* Pagina del boton 4 */
+
+.formulario-recomendaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 80%;
+    max-width: 650px;
+    margin: 35px auto;
+}
+
+.campo-recomendaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.campo-recomendaciones label {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: #34343A;
+}
+
+.campo-recomendaciones select,
+.campo-recomendaciones input {
+    padding: 12px;
+    border: 1px solid #D0CDCD;
+    background-color: #E9E7E7;
+    color: #34343A;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    width: 100%;
+}
+
+.boton-recomendar {
+    background-color: #34343A;
+    color: #F7F5F4;
+    border: none;
+    padding: 13px 40px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 50px;
+}
+
+.boton-recomendar:hover {
+    background-color: #B58D91;
+}
+
+.mensaje-boton4 {
+    margin: 20px auto;
+    padding: 15px;
+    max-width: 650px;
+    background-color: #E9E7E7;
+    color: #777277;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.resultados-recomendaciones {
+    width: 80%;
+    max-width: 650px;
+    margin: 40px auto;
+    text-align: left;
+}
+
+.resultados-recomendaciones h2 {
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.resultados-recomendaciones p {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #777277;
+    margin-bottom: 20px;
+}
+
+.lista-recomendaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.recomendacion-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 18px;
+    background-color: #E9E7E7;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #34343A;
+}
+
+.similitud-libro {
+    font-size: 12px;
+    color: #777277;
+}
+
+@media (max-width: 600px) {
+    .formulario-recomendaciones,
+    .resultados-recomendaciones {
+        width: 100%;
+    }
+
+    .recomendacion-item {
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+}
